@@ -23,7 +23,7 @@
     <section class="hero wrap">
       <h1>4D<span>JM</span></h1>
       <h2>4D Judgement Model for Dynamic Scene Assertion Verification</h2>
-      <div class="authors"><a href="https://inkmind-ai.github.io/" target="_blank" rel="noopener">Jiayu Ding<sup>1,*</sup></a><span>Junjie Zhao<sup>2,*</sup></span><span>Dong Yuan<sup>3,*</sup></span><span>Zhuoqin Li<sup>1</sup></span><span>Yichen Jin<sup>1</sup></span><span>Hongbo Jin<sup>1,†</sup></span></div>
+      <div class="authors"><span>Jiayu Ding<sup>1,*</sup></span><span>Junjie Zhao<sup>2,*</sup></span><span>Dong Yuan<sup>3,*</sup></span><span>Zhuoqin Li<sup>1</sup></span><span>Yichen Jin<sup>1</sup></span><span>Hongbo Jin<sup>1,†</sup></span></div>
       <div class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> Shanghai Jiao Tong University</span><span><sup>3</sup> East China Normal University</span></div>
       <p class="author-note"><sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
       <div class="resource-links">
@@ -54,8 +54,6 @@
         <article><div class="mini-diagram waves" aria-hidden="true"><svg viewBox="0 0 120 32"><path d="M0 27H20V8H50V27H120M0 19H65V3H90V19H120"/></svg></div><h3>Check the temporal logic</h3><p>Multiple assertion-conditioned patterns and a temporal pyramid account for event order, relative duration, and different time spans.</p></article>
         <article><div class="mini-diagram verdict" aria-hidden="true"><span>Evidence</span><b>+</b><span>Timing</span></div><h3>Judge and explain</h3><p>A joint head combines factor-level presence and temporal compatibility to predict true or false, accompanied by a generated rationale.</p></article>
       </div>
-      <div class="implementation"><strong>Implementation at a glance</strong><span>Qwen3.5-9B backbone</span><span>16 synchronized timestamps</span><span>8 semantic units</span><span>4 patterns · 2 temporal scales</span></div>
-      <p class="small-note">Inference uses RGB videos and the assertion only. Depth, camera extrinsics, point clouds, object IDs, and reconstructed scenes are not required. Semantic units and patterns are latent; evidence timestamps are not model inputs or frame-selection cues.</p>
     </section>
 
     <section id="benchmark" class="section soft-section">
@@ -105,7 +103,7 @@
       <div class="closing-links"><span class="paper-status">Paper not yet published</span><span aria-hidden="true">/</span><a href="https://github.com/K5urum1Z3/4DJM" target="_blank" rel="noopener">Get the code</a><span aria-hidden="true">/</span><a href="https://huggingface.co/datasets/dyuan311/4D-scene-QA" target="_blank" rel="noopener">Explore 4DSAV</a></div>
     </section>
   </main>
-  <footer class="footer wrap"><span class="wordmark">4D<span>JM</span></span><p>4D Judgement Model for Dynamic Scene Assertion Verification</p><p>Layout inspired by <a href="https://jiayuding031020.github.io/CausalSplat/" target="_blank" rel="noopener">CausalSplat</a>. Figures and results from the 4DJM v2 manuscript.</p></footer>
+  <footer class="footer wrap"><span class="wordmark">4D<span>JM</span></span><p>4D Judgement Model for Dynamic Scene Assertion Verification</p></footer>
   <dialog id="image-dialog" aria-label="Enlarged paper figure"><div class="dialog-toolbar"><p id="dialog-caption"></p><button id="close-dialog" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img id="dialog-image" alt=""></dialog>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z M14 3v5h5 M8 12h8 M8 16h6"/></symbol><symbol id="github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-4c0-1 .1-1.5-.5-2 3.5-.4 7-1.7 7-7A5.5 5.5 0 0 0 20 5c.2-1 .2-2-.4-3-1.5 0-3 1-4 1.7a13 13 0 0 0-7.2 0C7.4 3 6 2 4.4 2 3.8 3 3.8 4 4 5a5.5 5.5 0 0 0-1.5 4c0 5.3 3.5 6.6 7 7-.6.5-.6 1.3-.5 2v4"/></symbol><symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol></svg>
 </body>
