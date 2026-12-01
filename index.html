@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="4DJM verifies dynamic scene assertions from synchronized multi-view videos. Explore the 4DSAV benchmark, semantic-temporal evidence fields, and experimental results.">
+  <meta name="theme-color" content="#177f89">
+  <meta property="og:title" content="4DJM: 4D Judgement Model for Dynamic Scene Assertion Verification">
+  <meta property="og:description" content="From multi-view observations to grounded truth-value judgments. Introducing 4DJM and the 4DSAV benchmark.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jiayuding031020.github.io/4DJM/assets/task-overview.webp">
+  <link rel="canonical" href="https://jiayuding031020.github.io/4DJM/">
+  <meta property="og:url" content="https://jiayuding031020.github.io/4DJM/">
+  <title>4DJM: 4D Judgement Model for Dynamic Scene Assertion Verification</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/noto-sans-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="hero wrap">
+      <h1>4D<span>JM</span></h1>
+      <h2>4D Judgement Model for Dynamic Scene Assertion Verification</h2>
+      <div class="authors"><a href="https://inkmind-ai.github.io/" target="_blank" rel="noopener">Jiayu Ding<sup>1,*</sup></a><span>Junjie Zhao<sup>2,*</sup></span><span>Dong Yuan<sup>3,*</sup></span><span>Zhuoqin Li<sup>1</sup></span><span>Yichen Jin<sup>1</sup></span><span>Hongbo Jin<sup>1,†</sup></span></div>
+      <div class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> Shanghai Jiao Tong University</span><span><sup>3</sup> East China Normal University</span></div>
+      <p class="author-note"><sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
+      <div class="resource-links">
+        <button class="button primary" type="button" disabled title="The paper has not been published yet."><svg aria-hidden="true"><use href="#paper"/></svg>Paper <span class="button-meta">Not yet published</span></button>
+        <a class="button" href="https://github.com/K5urum1Z3/4DJM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
+        <a class="button" href="https://huggingface.co/datasets/dyuan311/4D-scene-QA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#database"/></svg>4DSAV Dataset</a>
+      </div>
+      <figure class="teaser">
+        <button class="figure-zoom" data-image="assets/task-overview.webp" data-caption="From static scene verification and open-ended 4D question answering to dynamic assertion verification." aria-label="Enlarge task overview"><img src="assets/task-overview.webp" width="1980" height="514" alt="Comparison of static 3D assertion verification, 4D question answering, and our 4D assertion verification with binary verdicts and explanations."><span class="zoom-label">View larger</span></button>
+        <figcaption><strong>A new task for dynamic scene understanding.</strong> Given synchronized multi-view RGB videos and a natural language assertion, predict a binary verdict and generate a supporting explanation.</figcaption>
+      </figure>
+    </section>
+
+    <section id="overview" class="section soft-section">
+      <div class="narrow"><h2 class="section-title">Introduction</h2>
+        <p class="lead">Recognizing two events does not establish that they happened in the right order.</p>
+        <p>Dynamic environments demand judgments about identity, changing states, interactions, and temporal constraints. We introduce <strong>4D Scene Assertion Verification</strong>: models use synchronized multi-view RGB videos to determine whether a complete natural language proposition is true or false, and explain their decision.</p>
+        <p><strong>4DJM</strong> organizes dispersed visual evidence into an assertion-conditioned semantic-temporal field. It combines evidence presence with multi-pattern, multi-scale temporal matching to assess both the underlying facts and their temporal configuration.</p>
+        <div class="takeaway"><p>Strong evidence for individual events is necessary. Their joint temporal structure must also satisfy the assertion.</p></div>
+      </div>
+    </section>
+
+    <section id="method" class="section wrap">
+      <div class="section-heading"><h2 class="section-title">Method</h2><p>Assertion-conditioned semantic decomposition meets temporal configuration matching.</p></div>
+      <figure class="wide-figure"><button class="figure-zoom" data-image="assets/method.webp" data-caption="4DJM architecture: semantic-temporal evidence fields, semantic presence, temporal pattern matching, and joint verification." aria-label="Enlarge model architecture"><img src="assets/method.webp" width="1980" height="966" loading="lazy" alt="4DJM architecture with a vision encoder, semantic-conditioned spatial cross-attention, semantic-time evidence field, multi-temporal pattern generation, sliding matching, and joint verification."><span class="zoom-label">View larger</span></button><figcaption>4DJM builds an explicit semantic-temporal evidence field across views. Complementary presence and temporal configuration branches are fused for binary verification, while the adapted language backbone generates the explanation.</figcaption></figure>
+      <div class="method-grid">
+        <article><div class="mini-diagram evidence" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Organize the evidence</h3><p>Learnable semantic units query assertion-relevant visual tokens across the packed camera views at every timestamp.</p></article>
+        <article><div class="mini-diagram waves" aria-hidden="true"><svg viewBox="0 0 120 32"><path d="M0 27H20V8H50V27H120M0 19H65V3H90V19H120"/></svg></div><h3>Check the temporal logic</h3><p>Multiple assertion-conditioned patterns and a temporal pyramid account for event order, relative duration, and different time spans.</p></article>
+        <article><div class="mini-diagram verdict" aria-hidden="true"><span>Evidence</span><b>+</b><span>Timing</span></div><h3>Judge and explain</h3><p>A joint head combines factor-level presence and temporal compatibility to predict true or false, accompanied by a generated rationale.</p></article>
+      </div>
+      <div class="implementation"><strong>Implementation at a glance</strong><span>Qwen3.5-9B backbone</span><span>16 synchronized timestamps</span><span>8 semantic units</span><span>4 patterns · 2 temporal scales</span></div>
+      <p class="small-note">Inference uses RGB videos and the assertion only. Depth, camera extrinsics, point clouds, object IDs, and reconstructed scenes are not required. Semantic units and patterns are latent; evidence timestamps are not model inputs or frame-selection cues.</p>
+    </section>
+
+    <section id="benchmark" class="section soft-section">
+      <div class="wrap">
+        <div class="section-heading"><h2 class="section-title">4DSAV Benchmark</h2><p>A diagnostic benchmark for verifying dynamic propositions across four hierarchical capabilities.</p></div>
+        <div class="stats"><div><strong>24,177</strong><span>Assertions</span></div><div><strong>73</strong><span>Dynamic scenes</span></div><div><strong>1,460</strong><span>Camera-specific RGB sequences</span></div><div><strong>4</strong><span>Capability levels</span></div></div>
+        <div class="capabilities">
+          <article><h3>Local Fact Verification</h3><p>Check attributes, actions, and spatial relations within a short interval.</p><div class="category-count">504 test assertions</div></article>
+          <article><h3>Entity Identity &amp; State Tracking</h3><p>Follow identity continuity and state changes across timestamps.</p><div class="category-count">522 test assertions</div></article>
+          <article><h3>Multi-Entity Spatiotemporal Reasoning</h3><p>Jointly track multiple entities to verify interactions and event sequences.</p><div class="category-count">466 test assertions</div></article>
+          <article><h3>Compositional Reasoning</h3><p>Combine observations through counting, logical connections, and conditional constraints.</p><div class="category-count">540 test assertions</div></article>
+        </div>
+        <div class="dataset-detail"><div><h3>Scene-disjoint evaluation</h3><p>All assertions from a scene belong to the same split. The seven test scenes are held out from training and validation.</p><div class="split-bar" aria-label="Training 19,845 assertions; validation 2,300; test 2,032"><span></span><span></span><span></span></div><ul class="split-legend"><li><i></i>Train <strong>19,845 / 58 scenes</strong></li><li><i></i>Validation <strong>2,300 / 8 scenes</strong></li><li><i></i>Test <strong>2,032 / 7 scenes</strong></li></ul></div><div><h3>More than a binary label</h3><p>Each assertion includes a reference verdict, an explanation, a capability label, and evidence timestamps. The test set contains 1,118 true and 914 false assertions.</p><p>Videos are collected from D3DG, Harmony4D, UCSD, Immersive, and N3DV.</p><a class="text-link" href="https://huggingface.co/datasets/dyuan311/4D-scene-QA" target="_blank" rel="noopener">Explore the dataset on Hugging Face</a></div></div>
+      </div>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-heading"><h2 class="section-title">Experimental Results</h2><p>Evaluating verification accuracy and verdict-conditioned explanations.</p></div>
+      <div class="result-highlights"><div><strong>94.14<span>%</span></strong><p>4DSAV accuracy</p></div><div><strong>94.08<span>%</span></strong><p>4DSAV Macro-F1</p></div><div><strong>23.72<span>%</span></strong><p>Relative error reduction<small>vs. Qwen3.5-9B + LoRA</small></p></div></div>
+      <div class="table-header"><div><h3 id="results-title">4DSAV: fine-tuned comparison</h3><p id="results-description">2,032 assertions · LoRA baselines and full 4DJM</p></div><div class="result-tabs" role="group" aria-label="Result setting"><button data-setting="lora" aria-pressed="true">LoRA / 4DJM</button><button data-setting="zero" aria-pressed="false">Zero-shot</button><button data-setting="transfer" aria-pressed="false">OakInk2 transfer</button></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Experimental results, scroll horizontally on small screens"><table id="results-table"><caption class="sr-only">Comparison of 4DJM with video-language baselines</caption><thead><tr><th scope="col">Method</th><th scope="col">Accuracy ↑</th><th scope="col">Precision ↑</th><th scope="col">Recall ↑</th><th scope="col">Macro-F1 ↑</th><th scope="col">VC-METEOR ↑</th><th scope="col">VC-BERTScore ↑</th></tr></thead><tbody id="results-body">
+        <tr><th scope="row">Qwen3-VL-8B <span>+ LoRA</span></th><td>91.63</td><td>91.15</td><td>93.92</td><td>91.52</td><td>0.4589</td><td>0.8393</td></tr>
+        <tr><th scope="row">VideoLLaMA3-7B <span>+ LoRA</span></th><td>91.54</td><td>91.20</td><td>93.65</td><td>91.42</td><td>0.4406</td><td>0.8384</td></tr>
+        <tr><th scope="row">Qwen3.5-9B <span>+ LoRA</span></th><td>92.32</td><td>92.19</td><td>94.01</td><td>92.23</td><td>0.4906</td><td>0.8425</td></tr>
+        <tr><th scope="row">InternVL3.5-8B <span>+ LoRA</span></th><td>90.80</td><td>90.16</td><td>93.47</td><td>90.66</td><td>0.4674</td><td>0.8411</td></tr>
+        <tr class="ours"><th scope="row">4DJM <span>Ours</span></th><td>94.14</td><td>94.32</td><td>95.08</td><td>94.08</td><td>0.4918</td><td>0.8517</td></tr>
+      </tbody></table></div>
+      <p id="setting-note" class="small-note" aria-live="polite">4DJM adapts its language backbone with LoRA and adds evidence-field and temporal-matching modules. It is compared with LoRA-tuned baselines in Table 2. Classification metrics are percentages; VC-BERTScore reports F1.</p>
+      <div class="subsection"><h3>Consistent gains across reasoning capabilities</h3><p>4DJM accuracy on the four 4DSAV test categories.</p><div class="capability-results"><div><span>Local facts</span><strong>95.04%</strong><div style="--value:95.04%"></div></div><div><span>Entity tracking</span><strong>95.98%</strong><div style="--value:95.98%"></div></div><div><span>Multi-entity reasoning</span><strong>95.28%</strong><div style="--value:95.28%"></div></div><div><span>Compositional reasoning</span><strong>90.56%</strong><div style="--value:90.56%"></div></div></div><p class="small-note">The largest accuracy gain is in compositional reasoning: +3.89 percentage points over the strongest LoRA baseline in that category.</p></div>
+      <details class="ablation"><summary>Ablation study <span>What contributes to the improvement?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="details-content"><p>Both evidence organization and temporal configuration contribute to verification accuracy. All variants are evaluated on the same 2,032 test assertions.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results"><table><thead><tr><th scope="col">Variant</th><th scope="col">Accuracy (%)</th><th scope="col">Macro-F1 (%)</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B + LoRA</th><td>92.32</td><td>92.23</td></tr><tr><th scope="row">Without semantic decomposition</th><td>93.26</td><td>93.18</td></tr><tr><th scope="row">Semantic decomposition only</th><td>92.77</td><td>92.68</td></tr><tr><th scope="row">Without temporal configuration</th><td>93.11</td><td>93.03</td></tr><tr><th scope="row">Without assertion-conditioned patterns</th><td>93.21</td><td>93.13</td></tr><tr><th scope="row">Without multi-scale evidence pyramid</th><td>93.31</td><td>93.23</td></tr><tr class="ours"><th scope="row">Full 4DJM</th><td>94.14</td><td>94.08</td></tr></tbody></table></div></div></details>
+    </section>
+
+    <section class="section soft-section">
+      <div class="wrap"><div class="section-heading"><h2 class="section-title">Qualitative Results</h2><p>Rejecting plausible actions and incorrect event order with visual evidence.</p></div><figure class="wide-figure"><button class="figure-zoom" data-image="assets/qualitative.webp" data-caption="Qualitative comparison from the v2 manuscript: action grounding and event-order verification." aria-label="Enlarge qualitative comparison"><img src="assets/qualitative.webp" width="1980" height="542" loading="lazy" alt="Two false assertions: a person is actually slicing meat rather than kneading dough, and a test tube is shaken before being placed on a rack. 4DJM rejects both while baselines accept them."><span class="zoom-label">View larger</span></button></figure><div class="case-notes"><article><span class="false-label">False</span><h3>Is the person kneading dough?</h3><p>The visible action is slicing meat. 4DJM rejects the claim instead of accepting a contextually plausible action.</p></article><article><span class="false-label">False</span><h3>Placed on the rack before being shaken?</h3><p>Both events occur, but the order is reversed: the test tube is shaken first and placed on the rack afterward.</p></article></div></div>
+    </section>
+
+    <section id="citation" class="section narrow">
+      <div class="section-heading"><h2 class="section-title">Citation</h2><p>If you find 4DJM or 4DSAV useful in your research, please cite our work.</p></div>
+      <div class="citation-box"><div class="citation-top"><span>BibTeX</span><button id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy citation</span></button></div><pre><code id="bibtex">@misc{ding2026four_djm,
+  title  = {4DJM: 4D Judgement Model for Dynamic
+            Scene Assertion Verification},
+  author = {Ding, Jiayu and Zhao, Junjie and Yuan, Dong
+            and Li, Zhuoqin and Jin, Yichen and Jin, Hongbo},
+  year   = {2026},
+  note   = {Unpublished manuscript}
+}</code></pre><p id="copy-status" class="sr-only" role="status"></p></div>
+      <div class="closing-links"><span class="paper-status">Paper not yet published</span><span aria-hidden="true">/</span><a href="https://github.com/K5urum1Z3/4DJM" target="_blank" rel="noopener">Get the code</a><span aria-hidden="true">/</span><a href="https://huggingface.co/datasets/dyuan311/4D-scene-QA" target="_blank" rel="noopener">Explore 4DSAV</a></div>
+    </section>
+  </main>
+  <footer class="footer wrap"><span class="wordmark">4D<span>JM</span></span><p>4D Judgement Model for Dynamic Scene Assertion Verification</p><p>Layout inspired by <a href="https://jiayuding031020.github.io/CausalSplat/" target="_blank" rel="noopener">CausalSplat</a>. Figures and results from the 4DJM v2 manuscript.</p></footer>
+  <dialog id="image-dialog" aria-label="Enlarged paper figure"><div class="dialog-toolbar"><p id="dialog-caption"></p><button id="close-dialog" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><img id="dialog-image" alt=""></dialog>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z M14 3v5h5 M8 12h8 M8 16h6"/></symbol><symbol id="github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-4c0-1 .1-1.5-.5-2 3.5-.4 7-1.7 7-7A5.5 5.5 0 0 0 20 5c.2-1 .2-2-.4-3-1.5 0-3 1-4 1.7a13 13 0 0 0-7.2 0C7.4 3 6 2 4.4 2 3.8 3 3.8 4 4 5a5.5 5.5 0 0 0-1.5 4c0 5.3 3.5 6.6 7 7-.6.5-.6 1.3-.5 2v4"/></symbol><symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol></svg>
+</body>
+</html>
