@@ -14,3 +14,8 @@ figure{margin:0}.teaser{max-width:1200px;margin:44px auto 0}.figure-zoom{border:
 
 .button:disabled,.button:disabled:hover{cursor:default;opacity:.65;transform:none;background:var(--ink);color:white;border-color:var(--ink)}
 .paper-status{color:var(--muted)}
+
+/* Compact resource buttons */
+.resource-links .button{font-size:.8rem;padding:6px 16px;min-height:36px;gap:7px}
+.resource-links .button svg{width:16px;height:16px}
+.resource-links .button:disabled,.resource-links .button:disabled:hover{background:#d8dadd;border-color:#d8dadd;color:#737880;opacity:1;transform:none;cursor:default}
